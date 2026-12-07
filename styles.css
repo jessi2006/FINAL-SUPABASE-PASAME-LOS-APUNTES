@@ -3,16 +3,16 @@
 }
 
 :root {
-  --blue: #2458d6;
-  --blue-dark: #173e9c;
-  --blue-soft: #eaf4ff;
-  --cream: #fff8e8;
-  --yellow: #ffe9a8;
-  --text: #1d2942;
-  --muted: #647089;
-  --line: #dbe3ef;
+  --blue: #786aaf;
+  --blue-dark: #26365f;
+  --blue-soft: #efedf8;
+  --cream: #f4f1fb;
+  --yellow: #c7bfe7;
+  --text: #26304f;
+  --muted: #686d87;
+  --line: #ddd8ec;
   --white: #ffffff;
-  --shadow: 0 16px 40px rgba(35, 67, 120, .10);
+  --shadow: 0 16px 40px rgba(38, 54, 95, .10);
   --radius: 20px;
 }
 
@@ -168,8 +168,8 @@ button {
 /* HERO */
 .hero {
   background:
-    radial-gradient(circle at 88% 20%, rgba(255, 233, 168, .55), transparent 28%),
-    linear-gradient(135deg, #eff8ff 0%, #f8fbff 58%, #fff8e8 100%);
+    radial-gradient(circle at 88% 20%, rgba(199, 191, 231, .65), transparent 28%),
+    linear-gradient(135deg, #f1effa 0%, #e9eafa 58%, #ddd8ed 100%);
   padding: 84px 0 72px;
 }
 
@@ -237,7 +237,7 @@ button {
 .modal-card input:focus,
 .modal-card select:focus {
   border-color: var(--blue);
-  box-shadow: 0 0 0 4px rgba(36, 88, 214, .13);
+  box-shadow: 0 0 0 4px rgba(120, 106, 175, .16);
 }
 
 .search-form button,
@@ -343,11 +343,11 @@ button {
 .clear-button {
   background: #fff !important;
   color: var(--blue) !important;
-  border: 1px solid #bfd0ee !important;
+  border: 1px solid #bbb3d8 !important;
 }
 
 .clear-button:hover {
-  background: #f3f7ff !important;
+  background: #f4f2fb !important;
 }
 
 .form-message {
@@ -402,7 +402,7 @@ button {
 }
 
 .subject-card:hover {
-  border-color: #b8c9ec;
+  border-color: #b2a8d3;
   transform: translateY(-2px);
 }
 
@@ -428,7 +428,7 @@ button {
 .subject-card button {
   min-height: 44px;
   margin-top: auto;
-  border: 1px solid #b7c9eb;
+  border: 1px solid #b2a8d3;
   border-radius: 10px;
   background: #fff;
   color: var(--blue);
@@ -548,7 +548,7 @@ button {
 
 /* FOOTER */
 .site-footer {
-  background: #14213d;
+  background: #1f2d52;
   color: #fff;
   padding-top: 56px;
 }
@@ -632,11 +632,11 @@ button {
   gap: 8px;
   padding: 12px 18px;
   border-radius: 999px;
-  background: #1fce68;
+  background: linear-gradient(135deg, #26365f, #786aaf);
   color: #fff;
   text-decoration: none;
   font-weight: 850;
-  box-shadow: 0 12px 30px rgba(20, 110, 65, .25);
+  box-shadow: 0 12px 30px rgba(38, 54, 95, .30);
 }
 
 /* MODALS */
