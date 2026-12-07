@@ -421,6 +421,10 @@ button {
   font-size: 13px;
 }
 
+.subject-card .subject-match {
+  margin: 0 0 12px;
+}
+
 .subject-card button {
   min-height: 44px;
   margin-top: auto;
@@ -811,6 +815,17 @@ button {
     width: 100%;
   }
 
+  .large-search input {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+
+  .support-button {
+    position: static;
+    margin: 16px;
+    vertical-align: middle;
+  }
+
   .hero-cards {
     grid-template-columns: 1fr 1fr;
   }
@@ -846,10 +861,6 @@ button {
     font-size: 27px;
   }
 
-  .support-button {
-    right: 12px;
-    bottom: 12px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
