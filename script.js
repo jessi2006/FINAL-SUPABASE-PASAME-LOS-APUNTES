@@ -61,7 +61,19 @@ function renderSubjects(list, query = "") {
     button.dataset.subject = subject.name;
     button.type = "button";
     button.textContent = "Ver apuntes";
-    article.append(icon, title, button);
+    article.append(icon, title);
+    if (query) {
+      const match = document.createElement("p");
+      const subjectText = [subject.name, ...subject.keywords];
+      const matchedText = subjectText.find(text => normalize(text).includes(normalize(query)));
+      match.className = "subject-match";
+      match.append("Coincidencia: ");
+      const highlight = document.createElement("mark");
+      highlight.textContent = matchedText ?? subjectText.join(" · ");
+      match.append(highlight);
+      article.append(match);
+    }
+    article.append(button);
     subjectGrid.appendChild(article);
   });
 }
@@ -429,8 +441,12 @@ function action(label, handler) {
 }
 
 async function downloadNote(note) {
+  clearMessage(notesMessage);
   const { data, error } = await supabase.rpc("download_note_pdf", { target_note: note.id });
-  if (error || !data) throw error || new Error("PDF no disponible.");
+  if (error) {
+    return showMessage(notesMessage, "No se pudo descargar el PDF. Inténtalo de nuevo.", true);
+  }
+  if (!data) return showMessage(notesMessage, "Este apunte no tiene un PDF disponible.", true);
   const bytes = Uint8Array.from(atob(data), character => character.charCodeAt(0));
   const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
   const link = document.createElement("a");
@@ -454,7 +470,14 @@ function renderNote(note, subject) {
   title.textContent = note.title;
   const details = document.createElement("p");
   details.textContent = [note.is_public ? "Público" : "Privado", note.summary, ...note.topics].filter(Boolean).join(" · ");
-  row.append(title, details, action("Descargar PDF", () => downloadNote(note)));
+  row.append(title, details);
+  if (note.note_files?.note_id) {
+    row.append(action("Descargar PDF", () => downloadNote(note)));
+  } else {
+    const fileStatus = document.createElement("p");
+    fileStatus.textContent = "Este apunte no tiene un PDF adjunto.";
+    row.append(fileStatus);
+  }
   if (user?.id !== note.owner_id && !catalogAdmin) return row;
 
   const edit = document.createElement("form");
@@ -497,7 +520,7 @@ async function loadNotes(subject) {
   }
   showMessage(notesMessage, "Cargando apuntes…");
   const { data, error } = await supabase.from("notes")
-    .select("id,title,is_public,owner_id,summary,topics").eq("subject_id", subject.id)
+    .select("id,title,is_public,owner_id,summary,topics,note_files(note_id)").eq("subject_id", subject.id)
     .order("created_at", { ascending: false });
   if (request !== notesRequest) return;
   if (error) return showMessage(notesMessage, "No se pudieron consultar los apuntes.", true);
